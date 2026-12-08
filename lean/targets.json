@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-225554-78DD-NikiforovConjecture47GraphKyFanAsymptoticGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $n\\ge k\\ge 1$, let $\\xi_k(n)$ be the maximum, over all simple graphs $G$ on $n$ vertices, of the sum of the $k$ largest singular values of the real adjacency matrix of $G$. Prove that there are infinitely many positive integers $k$ for which $\\lim_{n\\to\\infty}\\xi_k(n)/n$ exists and is strictly less than $(1+\\sqrt{k})/2$.",
+          "title": "Nikiforov’s Conjecture 4.7 on asymptotic gaps for graph Ky Fan norms",
+          "value": "The conjecture gives infinitely many indices at which the universal upper bound is separated from the best normalized graph Ky Fan norm even as graph order grows. For each such index a fixed positive separation persists in the limit."
+        },
+        "zh": {
+          "statement": "对整数 $n\\ge k\\ge 1$，记 $\\xi_k(n)$ 为所有 $n$ 个顶点的简单图 $G$ 的实邻接矩阵的前 $k$ 大奇异值之和的最大值。证明存在无穷多个正整数 $k$，使得极限 $\\lim_{n\\to\\infty}\\xi_k(n)/n$ 存在且严格小于 $(1+\\sqrt{k})/2$。",
+          "title": "Nikiforov 关于图的 Ky Fan 范数渐近缺口的猜想 4.7",
+          "value": "这项猜想指出，有无穷多个指标使图的归一化 Ky Fan 范数最大值即使在图的阶数趋于无穷时，仍与通用上界保持正缺口。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir Nikiforov"
+        ],
+        "locator": "Conjecture 4.7, §4, p. 17. Section 4, p. 15, defines ξₖ(n). Section 2, p. 3, defines the graph singular values.",
+        "path": "README.md",
+        "prior_credit": "Nikiforov proposed the strict-gap infinitude conjecture and proved the finite-order equality restriction in Theorem 4.3. His later survey restated the conjecture in Conjecture 3.20 and recorded existence of the fixed-k limit in Proposition 3.2. TrureTuring proved the strict-gap conjecture in D5.S3.Combinatorics.Graph.KyFanGap.result at e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+        "revision": "8d9e258982712b9d52e7777e329d139cfbdd3905",
+        "sha256": "4fd89236b1c5dbdd5b2526e244e2aca94598715a4691d95b743128474fa2c19f"
+      },
+      "state": "preparing",
+      "target_digest": "530f38bc877553e9136e504c02c9780651e79f91cb37feb50c98d47962ee5c66"
+    }
+  }
 }
