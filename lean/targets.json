@@ -24,6 +24,30 @@
           "value": "这项猜想指出，有无穷多个指标使图的归一化 Ky Fan 范数最大值即使在图的阶数趋于无穷时，仍与通用上界保持正缺口。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive k matches the source domain. Rank-deficient matrices contribute zero singular values after the rank. Orders n<k form a finite prefix.",
+        "correspondence": {
+          "conclusion": "Infinitely many k admit a full real limit below the universal normalized bound.",
+          "correspondence": "Relabeling preserves singular values, the finite supremum is attained, and the sums list the same singular values. Adding a finite prefix to the sequence leaves the real limit unchanged.",
+          "definitions": "Section 2, p. 3, specifies singular values of the adjacency matrix. Section 4, p. 15, maximizes the sum of the first k over graphs of order n.",
+          "hypotheses": "Use simple undirected graphs and positive fixed k, with n eventually at least k.",
+          "reviewer": "site-review-JeDvbM9TtkGwAlkbwmu_msDByjGAhG8Qiuar7VZ4n0s",
+          "scope": "The full Conjecture 4.7 is registered. Problem 4.1 asks for exact finite-order maxima and Conjecture 4.2 asks for gaps in algebraically ordered eigenvalue sums. Conjecture 3.20 of arXiv:1510.02850v2 is the same strict-gap conjecture.",
+          "source_statement": "Conjecture 4.7 in §4, printed p. 17, of arXiv:1502.00359v1 asks for infinitely many k with lim_n xi_k(n)/n < (1+sqrt(k))/2."
+        },
+        "dependencies": "The target uses Mathlib's singular values, Euclidean matrix map, simple graph adjacency, finite maxima and limits.",
+        "domains": "Natural numbers k and n, simple graphs on Fin n, real adjacency matrices, and real normalized maxima.",
+        "evidence": {
+          "audit_sha256": "d07d41834a5e45ec326156cddc4304a12136d341a105e795e15490ce639e1d4a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "edef1305455ce1f17ba7ca316129e17d729ed20c893ad3197bfa16e3cdc2f7cc"
+        },
+        "nonvacuity": "There is an empty graph at every order. The prime indices provide infinitely many strict-gap witnesses in the fixed upstream proof.",
+        "preparer": "site-publication-8d9e258982712b9d52e7777e329d139cfbdd3905",
+        "reviewer": "site-review-JeDvbM9TtkGwAlkbwmu_msDByjGAhG8Qiuar7VZ4n0s",
+        "source_sha256": "4fd89236b1c5dbdd5b2526e244e2aca94598715a4691d95b743128474fa2c19f",
+        "target_digest": "530f38bc877553e9136e504c02c9780651e79f91cb37feb50c98d47962ee5c66"
+      },
       "source": {
         "authors": [
           "Vladimir Nikiforov"
@@ -34,7 +58,7 @@
         "revision": "8d9e258982712b9d52e7777e329d139cfbdd3905",
         "sha256": "4fd89236b1c5dbdd5b2526e244e2aca94598715a4691d95b743128474fa2c19f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "530f38bc877553e9136e504c02c9780651e79f91cb37feb50c98d47962ee5c66"
     }
   }
