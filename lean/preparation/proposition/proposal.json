@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the maximum, over all simple graphs $G$ on $n$ vertices",
+      "id": "graph-maximum",
+      "lean_fragment": "Finset.sup' Finset.univ Finset.univ_nonempty\n    (fun G : SimpleGraph (Fin n) => nikiforovGraphKyFan k G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the sum of the $k$ largest singular values of the real adjacency matrix of $G$",
+      "id": "singular-value-sum",
+      "lean_fragment": "∑ i : Fin k, (Matrix.toEuclideanLin (G.adjMatrix ℝ)).singularValues (i : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are infinitely many positive integers $k$ for which $\\lim_{n\\to\\infty}\\xi_k(n)/n$ exists and is strictly less than $(1+\\sqrt{k})/2$",
+      "id": "strict-limit-for-infinitely-many-indices",
+      "lean_fragment": "Set.Infinite {k : ℕ | 1 ≤ k ∧ ∃ L : ℝ,\n    Tendsto (fun n : ℕ => nikiforovXi k n / (n : ℝ)) atTop (𝓝 L) ∧\n      L < (1 + Real.sqrt (k : ℝ)) / 2}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8d9e258982712b9d52e7777e329d139cfbdd3905",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the graph maximum over all finite simple graphs of each order and expresses a strict bound on the full limiting sequence at infinitely many positive indices.",
+      "credit": "Vladimir Nikiforov posed Conjecture 4.7 in Extrema of graph eigenvalues, arXiv:1502.00359v1, posted 2 February 2015. TrureTuring proved it in D5.S3.Combinatorics.Graph.KyFanGap.result.",
+      "motivation": "Nikiforov's finite-order equality restriction leaves open whether the normalized graph maxima can approach the universal bound for a fixed nonsquare prefix. Conjecture 4.7 asks for infinitely many strict limiting gaps.",
+      "statement": "For integers $n\\ge k\\ge 1$, let $\\xi_k(n)$ be the maximum, over all simple graphs $G$ on $n$ vertices, of the sum of the $k$ largest singular values of the real adjacency matrix of $G$. Prove that there are infinitely many positive integers $k$ for which $\\lim_{n\\to\\infty}\\xi_k(n)/n$ exists and is strictly less than $(1+\\sqrt{k})/2$.",
+      "title": "Nikiforov’s Conjecture 4.7 on asymptotic gaps for graph Ky Fan norms"
+    },
+    "zh": {
+      "contribution": "Lean 对每个阶数取遍所有有限简单图，并要求无穷多个正整数指标的归一化极大值沿完整序列收敛，且极限满足严格上界。",
+      "credit": "Vladimir Nikiforov 在 2015 年 2 月 2 日发布的《Extrema of graph eigenvalues》arXiv:1502.00359v1 中提出猜想 4.7。TrureTuring 在 D5.S3.Combinatorics.Graph.KyFanGap.result 中给出证明。",
+      "motivation": "有限阶等号受限后，固定非平方指标的归一化图极大值仍可能逼近通用上界。猜想 4.7 要求无穷多个指标具有严格极限缺口。",
+      "statement": "对整数 $n\\ge k\\ge 1$，记 $\\xi_k(n)$ 为所有 $n$ 个顶点的简单图 $G$ 的实邻接矩阵的前 $k$ 大奇异值之和的最大值。证明存在无穷多个正整数 $k$，使得极限 $\\lim_{n\\to\\infty}\\xi_k(n)/n$ 存在且严格小于 $(1+\\sqrt{k})/2$。",
+      "title": "Nikiforov 关于图的 Ky Fan 范数渐近缺口的猜想 4.7"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-225554-78DD-NikiforovConjecture47GraphKyFanAsymptoticGap",
+  "review_scope": {
+    "boundary_cases": "Positive k matches the source domain. Rank-deficient matrices contribute zero singular values after the rank. Orders n<k form a finite prefix.",
+    "correspondence": {
+      "conclusion": "Infinitely many k admit a full real limit below the universal normalized bound.",
+      "correspondence": "Relabeling preserves singular values, the finite supremum is attained, and the sums list the same singular values. Adding a finite prefix to the sequence leaves the real limit unchanged.",
+      "definitions": "Section 2, p. 3, specifies singular values of the adjacency matrix. Section 4, p. 15, maximizes the sum of the first k over graphs of order n.",
+      "hypotheses": "Use simple undirected graphs and positive fixed k, with n eventually at least k.",
+      "reviewer": "site-review-JeDvbM9TtkGwAlkbwmu_msDByjGAhG8Qiuar7VZ4n0s",
+      "scope": "The full Conjecture 4.7 is registered. Problem 4.1 asks for exact finite-order maxima and Conjecture 4.2 asks for gaps in algebraically ordered eigenvalue sums. Conjecture 3.20 of arXiv:1510.02850v2 is the same strict-gap conjecture.",
+      "source_statement": "Conjecture 4.7 in §4, printed p. 17, of arXiv:1502.00359v1 asks for infinitely many k with lim_n xi_k(n)/n < (1+sqrt(k))/2."
+    },
+    "dependencies": "The target uses Mathlib's singular values, Euclidean matrix map, simple graph adjacency, finite maxima and limits.",
+    "domains": "Natural numbers k and n, simple graphs on Fin n, real adjacency matrices, and real normalized maxima.",
+    "nonvacuity": "There is an empty graph at every order. The prime indices provide infinitely many strict-gap witnesses in the fixed upstream proof.",
+    "preparer": "site-publication-8d9e258982712b9d52e7777e329d139cfbdd3905",
+    "reviewer": "site-review-JeDvbM9TtkGwAlkbwmu_msDByjGAhG8Qiuar7VZ4n0s",
+    "source_sha256": "4fd89236b1c5dbdd5b2526e244e2aca94598715a4691d95b743128474fa2c19f",
+    "target_digest": "530f38bc877553e9136e504c02c9780651e79f91cb37feb50c98d47962ee5c66"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Nikiforov"
+    ],
+    "locator": "Conjecture 4.7, §4, p. 17. Section 4, p. 15, defines ξₖ(n). Section 2, p. 3, defines the graph singular values.",
+    "path": "README.md",
+    "prior_credit": "Nikiforov proposed the strict-gap infinitude conjecture and proved the finite-order equality restriction in Theorem 4.3. His later survey restated the conjecture in Conjecture 3.20 and recorded existence of the fixed-k limit in Proposition 3.2. TrureTuring proved the strict-gap conjecture in D5.S3.Combinatorics.Graph.KyFanGap.result at e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+    "revision": "8d9e258982712b9d52e7777e329d139cfbdd3905",
+    "sha256": "4fd89236b1c5dbdd5b2526e244e2aca94598715a4691d95b743128474fa2c19f"
+  },
+  "source_digest": "4fd89236b1c5dbdd5b2526e244e2aca94598715a4691d95b743128474fa2c19f",
+  "sources": {
+    "README.md": {
+      "sha256": "4fd89236b1c5dbdd5b2526e244e2aca94598715a4691d95b743128474fa2c19f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.SingularValues\nimport Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Combinatorics.SimpleGraph.AdjMatrix\n\nopen Filter\nopen scoped BigOperators Topology\n\n/-- The sum of the largest `k` singular values of the real adjacency matrix. -/\nnoncomputable def nikiforovGraphKyFan (k : ℕ) {n : ℕ} (G : SimpleGraph (Fin n)) : ℝ := by\n  letI : DecidableRel G.Adj := Classical.decRel _\n  exact ∑ i : Fin k, (Matrix.toEuclideanLin (G.adjMatrix ℝ)).singularValues (i : ℕ)\n\n/-- The maximum of the Ky Fan `k`-norm over all simple graphs on `Fin n`. -/\nnoncomputable def nikiforovXi (k n : ℕ) : ℝ :=\n  Finset.sup' Finset.univ Finset.univ_nonempty\n    (fun G : SimpleGraph (Fin n) => nikiforovGraphKyFan k G)\n\n/-- Conjecture 4.7 of Nikiforov's \"Extrema of graph eigenvalues\". -/\ndef wishpool_target_prop : Prop :=\n  Set.Infinite {k : ℕ | 1 ≤ k ∧ ∃ L : ℝ,\n    Tendsto (fun n : ℕ => nikiforovXi k n / (n : ℝ)) atTop (𝓝 L) ∧\n      L < (1 + Real.sqrt (k : ℝ)) / 2}\n",
+    "state": "preparing",
+    "target_digest": "530f38bc877553e9136e504c02c9780651e79f91cb37feb50c98d47962ee5c66"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty graph exists at every order, including n=0. Extending the sequence below k changes only finitely many indices.",
+      "clause": "graph-maximum",
+      "conclusion": "The finite nonempty supremum is precisely the maximum of the singular-value sum used to define xi_k(n).",
+      "definitions": "SimpleGraph has symmetric and irreflexive adjacency. A relabeling of the vertices conjugates the adjacency matrix by a permutation matrix, preserving its singular values.",
+      "dependencies": "Mathlib SimpleGraph, Fin n, Finset.univ and Finset.sup' implement the range and attained maximum.",
+      "hypotheses": "The mathematical sequence starts at n at least k, with k positive. All graph orders are defined in Lean.",
+      "nonvacuity": "The empty graph and complete graph both belong to the finite graph type.",
+      "quantifiers": "For each fixed k and n, the supremum ranges over every simple graph on Fin n.",
+      "scope_and_credit": "Nikiforov defines xi_k(n) at the start of §4, printed p. 15, of arXiv:1502.00359v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singular-value sequence vanishes beyond the rank, so all zero singular values within the finite matrix and the finite prefix n<k are handled.",
+      "clause": "singular-value-sum",
+      "conclusion": "Zero-based indices i from 0 through k−1 give the paper's singular values from 1 through k.",
+      "definitions": "The real adjacency matrix acts between Euclidean coordinate spaces. Its singular values are the square roots of the eigenvalues of the adjoint composite, listed in decreasing order with multiplicity. Symmetry makes these the sorted absolute adjacency eigenvalues.",
+      "dependencies": "Mathlib AdjMatrix, Matrix.toEuclideanLin and LinearMap.singularValues give the real adjacency operator and its decreasing sequence.",
+      "hypotheses": "The matrix entries are real zeros and ones, with zero diagonal and symmetry supplied by simple adjacency.",
+      "nonvacuity": "For the graph K₂ the adjacency eigenvalues 1 and −1 give two singular values equal to 1. The sum for k=2 equals 2.",
+      "quantifiers": "The sum selects k positions for each graph and each fixed positive k.",
+      "scope_and_credit": "Nikiforov defines the starred eigenvalues in §2, printed p. 3, and their prefix sum in §4, printed p. 15. Conjecture 4.2 instead sums eigenvalues in algebraic order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extra Lean term at n=0 and other terms below n=k do not affect convergence. The case k=1 has limiting maximum 1 and can lie outside the witnessing set.",
+      "clause": "strict-limit-for-infinitely-many-indices",
+      "conclusion": "The limit is strictly below (1+sqrt(k))/2 at infinitely many positive integers k.",
+      "definitions": "The normalized maximum divides xi_k(n) by the real cast of n. Tendsto atTop uses the full sequence, and the real neighborhood filter expresses convergence to L.",
+      "dependencies": "Mathlib Set.Infinite, Real.sqrt and Filter.Tendsto express the infinitude, bound and limit.",
+      "hypotheses": "Fix k before taking the limit. For n at least k, the sequence equals the source sequence term by term.",
+      "nonvacuity": "The domain contains every positive integer. The pinned TrureTuring proof obtains membership for each prime using the uniform nonsquare gap.",
+      "quantifiers": "The set of positive indices is infinite. Each member has its own real limit L along the full sequence of graph orders.",
+      "scope_and_credit": "This is Nikiforov's Conjecture 4.7, printed p. 17. His survey arXiv:1510.02850v2 restates it as Conjecture 3.20 and states fixed-positive-k limit existence in Proposition 3.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "edef1305455ce1f17ba7ca316129e17d729ed20c893ad3197bfa16e3cdc2f7cc",
+  "repository": "lean4human/L4H-20261208-225554-78DD-NikiforovConjecture47GraphKyFanAsymptoticGap",
+  "reviewer_operation": "site-review-JeDvbM9TtkGwAlkbwmu_msDByjGAhG8Qiuar7VZ4n0s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 2 defines graph singular values and Section 4 defines xi_k(n) as an attained maximum of their first k terms over all graphs of order n. Conjecture 4.7 requires infinitely many positive indices whose normalized maxima converge strictly below (1+sqrt(k))/2. The frozen target uses an equivalent labeled graph domain and expresses the entire limit and strict inequality for each member of the infinite set. Proposition 3.2 and Conjecture 3.20 of the later survey confirm the fixed-positive-index limit and the same comparison. The two finite-order questions in Problem 4.1, the algebraic-eigenvalue conjecture 4.2 and the rank-six sign-matrix question 2.20 have separate targets.",
+  "source_digest": "4fd89236b1c5dbdd5b2526e244e2aca94598715a4691d95b743128474fa2c19f",
+  "target_id": "proposition"
+}
